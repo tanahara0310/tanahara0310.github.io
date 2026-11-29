@@ -22,6 +22,8 @@ function esc(s) {
 }
 
 function toast(text, kind = '') {
+  const shown = $$('.toast', $('[data-toasts]')).find((t) => t.textContent === text);
+  if (shown) shown.remove();
   const el = document.createElement('div');
   el.className = `toast ${kind ? `is-${kind}` : ''}`;
   el.textContent = text;
@@ -30,7 +32,12 @@ function toast(text, kind = '') {
 }
 
 async function api(path, opts = {}) {
-  const res = await fetch(path, opts);
+  let res;
+  try {
+    res = await fetch(path, opts);
+  } catch {
+    throw new Error('エディタのサーバーが止まっています。このページは閉じずに tools/editor.bat を起動し直してから、もう一度押してください');
+  }
   let data = {};
   try {
     data = await res.json();
