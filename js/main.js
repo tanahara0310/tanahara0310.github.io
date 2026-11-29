@@ -1,4 +1,4 @@
-import { createOcean, oceanError } from './ocean.js?v=202610082231';
+import { createOcean, oceanError } from './ocean.js?v=202611292228';
 
 const root = document.documentElement;
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -92,8 +92,8 @@ const store = {
   },
 };
 
-const ALL_WORKS = ['koaengine', 'reprism', 'backlash', 'biripiyo', 'chainrope', 'gungagan', 'hatou',
-  'chrono', 'kunaibu', 'mawarazaru', 'untitled-y1', 'nigeru', 'hansha'];
+const ALL_WORKS = ['koaengine', 'tunagazaruwoenai', 'reprism', 'biripiyo', 'chainrope', 'chrono', 'kunaibu',
+  'mawarazaru', 'hansha'];
 
 // ===== 実績 =====
 const ACHIEVEMENTS = [

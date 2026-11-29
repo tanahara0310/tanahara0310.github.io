@@ -14,6 +14,44 @@
       }
     },
     {
+      "slug": "tunagazaruwoenai",
+      "cat": "y3",
+      "team": true,
+      "title": "つながザルをえない",
+      "youtube": "jwkWvGIGrKw",
+      "video": "",
+      "main": {
+        "src": "assets/img/works/new-work-1-title-8baf41.webp",
+        "w": 1600,
+        "h": 900,
+        "caption": "Title"
+      },
+      "shots": [
+        {
+          "src": "assets/img/works/new-work-1-game1-3db21b.webp",
+          "w": 1600,
+          "h": 900
+        },
+        {
+          "src": "assets/img/works/new-work-1-game2-1a1f4c.webp",
+          "w": 1600,
+          "h": 900
+        }
+      ],
+      "thumb": null,
+      "env": "DirectX12",
+      "envNote": "CoreEngine",
+      "people": "3人",
+      "period": "10日間",
+      "summary": "",
+      "body": [
+        "10日間という短い開発期間にて開発しました。エンジン・演出・UI・リザルトシーンなどを担当しました",
+        "サルが乗るトロッコがレールから飛び出さないようにレールを繋いでいかに長い距離を走らすことが出来るかのゲームとなっています。",
+        "演出や音，<em class=\"hl\">UIには手触りのよさや気持ちよさを意識</em>した作りにしました。<em class=\"hl\">とにかく操作しているだけでも楽しい</em>と思えるように開発しました"
+      ],
+      "gallery": []
+    },
+    {
       "slug": "reprism",
       "cat": "y2",
       "team": true,
@@ -52,33 +90,6 @@
         "自作エンジンで行う初めての完全 2D ゲームを作成しました。タイトル・ステージセレクト・ゲームシーン・演出面などを担当しました。",
         "2D のテクスチャに<em class=\"hl\">シェーダーを使って演出を鮮やか</em>にしたり、テクスチャアニメーションでは表現が難しい演出などを、全てシェーダーを使用して画面が鮮やかになるように意識しました。"
       ],
-      "gallery": []
-    },
-    {
-      "slug": "backlash",
-      "cat": "y2",
-      "team": true,
-      "title": "バックラッシュ",
-      "youtube": "",
-      "video": "",
-      "main": {
-        "src": "assets/img/works/y2-backlash.webp",
-        "w": 1280,
-        "h": 720,
-        "caption": "Title"
-      },
-      "shots": [],
-      "thumb": {
-        "src": "assets/img/works/y2-backlash.webp",
-        "w": 1280,
-        "h": 720
-      },
-      "env": "",
-      "envNote": "",
-      "people": "",
-      "period": "",
-      "summary": "",
-      "body": [],
       "gallery": []
     },
     {
@@ -164,60 +175,6 @@
       "gallery": []
     },
     {
-      "slug": "gungagan",
-      "cat": "y2",
-      "team": true,
-      "title": "GUNGAGAN",
-      "youtube": "",
-      "video": "",
-      "main": {
-        "src": "assets/img/works/y2-gungagan.webp",
-        "w": 1595,
-        "h": 892,
-        "caption": "Title"
-      },
-      "shots": [],
-      "thumb": {
-        "src": "assets/img/works/y2-gungagan.webp",
-        "w": 1595,
-        "h": 892
-      },
-      "env": "",
-      "envNote": "",
-      "people": "",
-      "period": "",
-      "summary": "",
-      "body": [],
-      "gallery": []
-    },
-    {
-      "slug": "hatou",
-      "cat": "y2",
-      "team": true,
-      "title": "波闘",
-      "youtube": "",
-      "video": "",
-      "main": {
-        "src": "assets/img/works/y2-hatou.webp",
-        "w": 995,
-        "h": 550,
-        "caption": "Title"
-      },
-      "shots": [],
-      "thumb": {
-        "src": "assets/img/works/y2-hatou.webp",
-        "w": 995,
-        "h": 550
-      },
-      "env": "",
-      "envNote": "",
-      "people": "",
-      "period": "",
-      "summary": "",
-      "body": [],
-      "gallery": []
-    },
-    {
       "slug": "chrono",
       "cat": "y1",
       "team": true,
@@ -263,7 +220,7 @@
       "cat": "y1",
       "team": true,
       "title": "クナイブ",
-      "youtube": "",
+      "youtube": "RgWZMwHn-z4",
       "video": "",
       "main": {
         "src": "assets/img/works/y1-kunaibu.webp",
@@ -271,18 +228,31 @@
         "h": 875,
         "caption": "Title"
       },
-      "shots": [],
+      "shots": [
+        {
+          "src": "assets/img/works/kunaibu-game1-14a256.webp",
+          "w": 1600,
+          "h": 919
+        },
+        {
+          "src": "assets/img/works/kunaibu-game2-0fe568.webp",
+          "w": 1600,
+          "h": 919
+        }
+      ],
       "thumb": {
         "src": "assets/img/works/y1-kunaibu.webp",
         "w": 1600,
         "h": 875
       },
-      "env": "",
+      "env": "学内製エンジン",
       "envNote": "",
-      "people": "",
-      "period": "",
+      "people": "3人",
+      "period": "1か月",
       "summary": "",
-      "body": [],
+      "body": [
+        "始めて作った2Dボスバトルアクションゲームです<br>クナイを壁に投げて貼り付け，プレイヤーは投げたクナイを引き寄せてその間にいるボスにダメージを与えるボスバトルアクションゲームです<br>ボスAIの実装やクナイの投擲と回収する処理に苦戦し<em class=\"hl\">行動AIを作る難しさを学ぶことが出来ました。</em>これを学びとして行動AIを作るときには設計からしっかリ考えて実装に入るという考え方が身に付きました"
+      ],
       "gallery": []
     },
     {
@@ -327,60 +297,6 @@
       "gallery": []
     },
     {
-      "slug": "untitled-y1",
-      "cat": "y1",
-      "team": true,
-      "title": "",
-      "youtube": "",
-      "video": "",
-      "main": {
-        "src": "assets/img/works/y1-dungeon.webp",
-        "w": 1597,
-        "h": 892,
-        "caption": "Game"
-      },
-      "shots": [],
-      "thumb": {
-        "src": "assets/img/works/y1-dungeon.webp",
-        "w": 1597,
-        "h": 892
-      },
-      "env": "",
-      "envNote": "",
-      "people": "",
-      "period": "",
-      "summary": "",
-      "body": [],
-      "gallery": []
-    },
-    {
-      "slug": "nigeru",
-      "cat": "y1",
-      "team": true,
-      "title": "逃げるかかち",
-      "youtube": "",
-      "video": "",
-      "main": {
-        "src": "assets/img/works/y1-nigeru.webp",
-        "w": 1599,
-        "h": 893,
-        "caption": "Title"
-      },
-      "shots": [],
-      "thumb": {
-        "src": "assets/img/works/y1-nigeru.webp",
-        "w": 1599,
-        "h": 893
-      },
-      "env": "",
-      "envNote": "",
-      "people": "",
-      "period": "",
-      "summary": "",
-      "body": [],
-      "gallery": []
-    },
-    {
       "slug": "hansha",
       "cat": "y1",
       "team": true,
@@ -393,18 +309,31 @@
         "h": 893,
         "caption": "Title"
       },
-      "shots": [],
+      "shots": [
+        {
+          "src": "assets/img/works/hansha-game1-856be6.webp",
+          "w": 1596,
+          "h": 890
+        },
+        {
+          "src": "assets/img/works/hansha-game2-8e8fdd.webp",
+          "w": 1600,
+          "h": 895
+        }
+      ],
       "thumb": {
         "src": "assets/img/works/y1-hansha.webp",
         "w": 1600,
         "h": 893
       },
-      "env": "",
+      "env": "学内製エンジン",
       "envNote": "",
-      "people": "",
-      "period": "",
+      "people": "1人",
+      "period": "1か月",
       "summary": "",
-      "body": [],
+      "body": [
+        "<em class=\"hl\">人生初のゲーム制作作品です。</em><em class=\"hl\">入学して3カ月でc++を学び1万行近くを全てmain.cppに全て直書きして四苦八苦な制作をしていたとても思い出のある1作品です。当時は難易度の高かったマップチップの当たり判定にとても苦戦しバグが起きながらも最後まで作りきることが出来て同級生からレビューを受けたときの感動は忘れませんゲームクリエイターとしての大きな一歩を踏み出したとても価値のある1作品です</em>"
+      ],
       "gallery": []
     }
   ]
