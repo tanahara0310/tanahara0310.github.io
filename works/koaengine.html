@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>CoreEngine（自作エンジン） | 棚原 誇亜 Portfolio</title>
-<meta name="description" content="沖縄の海を自作ゲームエンジン（DirectX12）で実装。PBR・FFT 海面・物理ベースの水の色・DXR の屈折・大気散乱・ボリュメトリック雲。">
+<meta name="description" content="沖縄の海を自作ゲームエンジン（DirectX12）で実装。FFT 海面と岸で砕ける波・物理ベースの水の色・DXR のレイトレーシング・大気散乱・雲と霧。エディタと AngelScript でゲームも作れる。">
 <meta name="theme-color" content="#050B10">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CoreEngine（自作エンジン） | 棚原 誇亜 Portfolio">
-<meta property="og:description" content="沖縄の海を自作ゲームエンジン（DirectX12）で実装。PBR・FFT 海面・物理ベースの水の色・DXR の屈折・大気散乱・ボリュメトリック雲。">
+<meta property="og:description" content="沖縄の海を自作ゲームエンジン（DirectX12）で実装。FFT 海面と岸で砕ける波・物理ベースの水の色・DXR のレイトレーシング・大気散乱・雲と霧。エディタと AngelScript でゲームも作れる。">
 <meta property="og:url" content="https://tanahara0310.github.io/works/koaengine.html">
 <meta property="og:image" content="https://tanahara0310.github.io/assets/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Outfit:wght@300;400;600&display=swap">
-<link rel="stylesheet" href="../css/style.css?v=202611292228">
+<link rel="stylesheet" href="../css/style.css?v=202612041131">
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.koaReady)document.documentElement.classList.add('reveal-all');},3000);</script>
 </head>
 <body data-depth="2,48" data-work="koaengine">
@@ -67,6 +67,9 @@
       <li><a href="#optics" data-edit="t10"><span>06</span>反射・屈折・コースティクス</a></li>
       <li><a href="#sky" data-edit="t11"><span>07</span>Sky Atmosphere</a></li>
       <li><a href="#cloud" data-edit="t12"><span>08</span>Volumetric Cloud</a></li>
+      <li><a href="#ocean-motion" data-edit="t62"><span>09</span>寄せる波・泡・波紋・潮</a></li>
+      <li><a href="#raytracing" data-edit="t63"><span>10</span>レイトレーシングとフォグ</a></li>
+      <li><a href="#toolset" data-edit="t64"><span>11</span>エディタとスクリプト</a></li>
     </ol>
   </nav>
 </section>
@@ -79,9 +82,11 @@
       <div><dt data-edit="t15">作品内容</dt><dd data-edit="t16">ゲームエンジンデモ</dd></div>
       <div><dt data-edit="t17">制作人数</dt><dd data-edit="t18">1人</dd></div>
       <div class="wide"><dt data-edit="t19">制作期間</dt><dd data-edit="t20">約1年半 <em class="now">// 現在も制作中</em></dd></div>
-      <div class="wide"><dt data-edit="t21">SDK</dt><dd data-edit="t22">DirectX12</dd></div>
+      <div class="wide"><dt data-edit="t21">SDK</dt><dd data-edit="t22">DirectX12（DXR 1.1）</dd></div>
+      <div class="wide"><dt data-edit="t65">スクリプト</dt><dd data-edit="t66">AngelScript（ゲームの動きとエディタの拡張）</dd></div>
+      <div class="wide"><dt data-edit="t67">規模</dt><dd data-edit="t68">C++ 約25万行・シェーダ約3万行 <em class="now">// v0.128.0</em></dd></div>
       <div class="wide"><dt data-edit="t23">外部ライブラリ</dt>
-        <dd><ul class="libs" data-edit-list="l1"><li>DirectXTex</li><li>ImGui, ImGuizmo</li><li>Assimp</li><li>nlohmann json</li></ul></dd>
+        <dd><ul class="libs" data-edit-list="l1"><li>DirectXTex</li><li>Dear ImGui, ImGuizmo, imnodes, ImPlot</li><li>Assimp, meshoptimizer</li><li>AngelScript</li><li>nlohmann json, zstd</li><li>SDL3（ゲームパッド）</li><li>spdlog, msdfgen</li><li>Tracy, cpptrace（計測・落ちたときの記録）</li></ul></dd>
       </div>
     </dl>
     <div class="overview-media">
@@ -143,7 +148,7 @@
     </figure>
     <div class="split-text">
       <h4 class="sub" data-edit="t38"><span>||</span>波シミュレーション</h4>
-      <p data-edit="t39">近景向けの <mark>Gerstner Wave</mark> と、大規模海面向けに GPU 上で自作した <mark>FFT Ocean</mark> を統合したハイブリッド構成を実装</p>
+      <p data-edit="t39">大規模な海面は GPU 上で自作した <mark>FFT Ocean</mark>（3 つのカスケード）で、池やプールなどほかの水面は <mark>Gerstner Wave</mark> で描くハイブリッド構成。1 つのシーンに水面を何枚でも置けます</p>
     </div>
   </div>
   <p class="more" data-edit="t40"><span class="more-key">詳しくは → 説明資料 p7〜p8</span>なぜ FFT を選んだのか／既存の枠組みに自分で足した 3 点</p>
@@ -181,7 +186,7 @@
     <div class="split-text">
       <h4 class="sub" data-edit="t51"><span>||</span>反射・屈折・コースティクス</h4>
       <ul class="points" data-edit-list="l2">
-        <li><b>反射</b>鏡像カメラによる Planar Reflection（空・雲がそのまま映る）</li>
+        <li><b>反射</b>DXR で反射方向にレイを飛ばして映り込みを取得。風が強いほど映り込みが縦に伸びてぼける</li>
         <li><b>屈折</b>DXR で屈折方向にレイを飛ばし、画面外を含む水中背景を取得</li>
         <li><b>コースティクス</b>水面の凸凹による集光を計算し、海底へ投影</li>
       </ul>
@@ -232,6 +237,90 @@
   <p class="more is-strong" data-edit="t61"><span class="more-key">雲も空と同じ光源で積分し、水面とモデルに映り込む</span>ノイズもアセット無しで、全部エンジン内で生成</p>
 </article>
 
+<article data-float class="page reveal" id="ocean-motion">
+  <p class="crumb" data-edit="t69"><span class="crumb-bar">|</span>作品概要 <small>/ Water Rendering</small></p>
+  <h3 class="band" data-edit="t70">寄せて砕ける波と、泡・波紋・潮の満ち引き</h3>
+  <div class="split is-media-first">
+    <figure class="split-media">
+      <video src="../assets/video/engine/shore.mp4" poster="../assets/video/engine/shore-poster.webp" width="720" height="406" autoplay muted loop playsinline preload="metadata" aria-label="沖から寄せた波が砕けて浜を駆け上がる様子"></video>
+    </figure>
+    <div class="split-text">
+      <h4 class="sub" data-edit="t71"><span>||</span>岸へ寄せる波</h4>
+      <p data-edit="t72">沖の波が浅瀬で高くなって<mark>砕け</mark>、薄い水の膜になって浜を駆け上がります。引いた後の砂は濡れて暗くなり、泡は膜に乗って浜を上がって、引く水と一緒に沖へ戻ります。</p>
+      <ul class="points" data-edit-list="l4">
+        <li><b>泡</b>白波は砕けた跡にその場で残り、厚い白から薄く透けた網目へ変わる。物がかき回した泡は水の流れに乗って運ばれる</li>
+        <li><b>波紋と浮力</b>物が進む・落ちると波紋が起き、岸や止まった物で跳ね返る。浮力は描いている波と同じ高さを GPU で求めて読み戻す</li>
+        <li><b>潮</b>月と太陽の高さから潮位を計算し、月の満ち欠けで大潮・小潮が出る。水が引いた所には濡れ跡が残り、時間とともに乾く</li>
+        <li><b>遠くの海</b>カメラのまわりを 4 本の輪で囲み、約 4km 四方まで波の形を入れる</li>
+      </ul>
+    </div>
+  </div>
+  <div class="stagger">
+    <figure>
+      <video src="../assets/video/engine/ripple.mp4" poster="../assets/video/engine/ripple-poster.webp" width="720" height="406" autoplay muted loop playsinline preload="metadata" aria-label="水に落ちた箱が起こす波紋"></video>
+      <figcaption data-edit="t73">物が起こす波紋</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/img/engine/whitecap-sm.webp" width="800" height="450" alt="風の強い海に立つ白波" loading="lazy" decoding="async" data-zoom data-edit-img="i19">
+      <figcaption data-edit="t74">荒れた海の白波</figcaption>
+    </figure>
+    <figure>
+      <img src="../assets/img/engine/sunset-sm.webp" width="800" height="450" alt="夕日に照らされた岩とさざ波" loading="lazy" decoding="async" data-zoom data-edit-img="i20">
+      <figcaption data-edit="t75">夕日とさざ波</figcaption>
+    </figure>
+  </div>
+  <p class="more" data-edit="t76"><span class="more-key">海の範囲マップ</span>レイトレーシングで水深と陸を測り、陸の下・浅瀬・桟橋の下では波を弱めています</p>
+</article>
+
+<article data-float class="page reveal" id="raytracing">
+  <p class="crumb" data-edit="t77"><span class="crumb-bar">|</span>作品概要 <small>/ Ray Tracing・Volumetric Fog</small></p>
+  <h3 class="band" data-edit="t78">影・暗がり・霧の光の筋をレイトレーシングで</h3>
+  <div class="split">
+    <div class="split-text">
+      <h4 class="sub" data-edit="t79"><span>||</span>レイトレーシング（DXR 1.1）</h4>
+      <ul class="points" data-edit-list="l5">
+        <li><b>影</b>太陽と月に加え、点光源・スポット・エリアライトも RayQuery で影を落とす。葉は板ではなく葉の形の影になる</li>
+        <li><b>AO</b>物の間の暗がりを短いレイで求める RTAO。画面に映っていない物も光を遮る</li>
+        <li><b>ノイズ取り</b>1 画素 1 本のレイのざらつきを、影と AO で共通のデノイザが時間方向にならす</li>
+      </ul>
+      <h4 class="sub" data-edit="t80"><span>||</span>ボリュメトリックフォグ</h4>
+      <p data-edit="t81">カメラの前の霧を <mark>3D の格子</mark>で計算し、雲の影と、レイトレーシングで求めた物の影を落として、木や柱の間から差す<mark>光の筋</mark>を出します。点光源やスポットも霧を照らし、箱や球の中だけの局所の霧も置けます。</p>
+    </div>
+    <figure class="split-media">
+      <img src="../assets/img/engine/fog-gate.webp" srcset="../assets/img/engine/fog-gate-sm.webp 800w, ../assets/img/engine/fog-gate.webp 1600w" sizes="(min-width: 900px) 540px, 100vw" width="1600" height="900" alt="霧の中の墓地の門と、門灯に照らされた霧" loading="lazy" decoding="async" data-zoom data-edit-img="i21">
+    </figure>
+  </div>
+  <div class="trio">
+    <img src="../assets/img/engine/fog-forest-sm.webp" width="800" height="450" alt="夕暮れの森の遺跡に差す光の筋と灯籠" loading="lazy" decoding="async" data-zoom data-edit-img="i22">
+    <img src="../assets/img/engine/fog-moon-sm.webp" width="800" height="450" alt="枯れ木の枝越しに月の光が霧に落とす筋" loading="lazy" decoding="async" data-zoom data-edit-img="i23">
+    <img src="../assets/img/engine/fog-glow-sm.webp" width="800" height="450" alt="霊廟の扉からこぼれる緑の光と地を這う霧" loading="lazy" decoding="async" data-zoom data-edit-img="i24">
+  </div>
+  <p class="more" data-edit="t82"><span class="more-key">効果を足しやすい作り</span>影・AO・水面の効果を共通の枠組みに載せ、選んだ画素で実際に撃ったレイとシェーダの途中の値を見られるデバッガを作りました</p>
+</article>
+
+<article data-float class="page reveal" id="toolset">
+  <p class="crumb" data-edit="t83"><span class="crumb-bar">|</span>作品概要 <small>/ Editor・Script</small></p>
+  <h3 class="band" data-edit="t84">エディタとスクリプトだけでゲームが作れる</h3>
+  <div class="split is-media-first">
+    <figure class="split-media">
+      <img src="../assets/img/engine/game-tsunagazaru.webp" srcset="../assets/img/engine/game-tsunagazaru-sm.webp 800w, ../assets/img/engine/game-tsunagazaru.webp 1600w" sizes="(min-width: 900px) 560px, 100vw" width="1600" height="900" alt="このエンジンで動くチーム作品「つながザルをえない」のゲーム画面" loading="lazy" decoding="async" data-zoom data-edit-img="i25">
+      <figcaption data-edit="t85">このエンジンで作ったチーム作品「つながザルをえない」</figcaption>
+    </figure>
+    <div class="split-text">
+      <p data-edit="t86">エンジンを C++ で改造しなくても、エディタでシーンを組み、ゲームの動きを <mark>AngelScript</mark> で書いて、Windows のゲームとして書き出せます。</p>
+      <ul class="points" data-edit-list="l6">
+        <li><b>スクリプト</b>クラスがそのままコンポーネントになり、保存すると動かしたまま読み直す。エディタの道具（窓・ギズモ・ノードエディタ）もスクリプトで作れる</li>
+        <li><b>シェーダーグラフ</b>ノードをつないで、スプライト・3D モデル・ポストエフェクトのシェーダを作る</li>
+        <li><b>アニメーター</b>状態と遷移・ブレンドツリー・レイヤー・ルートモーション・2D のコマ切り替え</li>
+        <li><b>物理と UI</b>剛体・キャラクタコントローラ・モデルの形のままの当たり判定。UI は親子・スクロール・ドロップダウン・日本語の入力欄</li>
+        <li><b>書き出し</b>画像は BC 圧縮の DDS、シェーダは DXIL、データは MessagePack にして zstd で圧縮する</li>
+        <li><b>計測</b>Tracy で CPU と GPU の区間を測り、記録を日本語の表で見るプロファイラーも自作。落ちたときは呼び出し元までの関数の列を残す</li>
+      </ul>
+    </div>
+  </div>
+  <p class="more is-strong"><span class="more-key" data-edit="t87">チーム制作でも使っています</span><a href="tunagazaruwoenai.html" data-edit="t88">つながザルをえない</a>（3 人・10 日間）はこのエンジンで作りました</p>
+</article>
+
 <nav class="pager" aria-label="ページの移動">
   <a class="pager-prev" href="../index.html#main"><small>← もどる</small>トップ</a>
   <a class="pager-list" href="../index.html#works">作品一覧</a>
@@ -253,6 +342,6 @@
   <p class="viewer-caption"></p>
 </dialog>
 
-<script type="module" src="../js/main.js?v=202611292228"></script>
+<script type="module" src="../js/main.js?v=202612041131"></script>
 </body>
 </html>

@@ -16,7 +16,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Outfit:wght@300;400;600&display=swap">
-<link rel="stylesheet" href="css/style.css?v=202611292228">
+<link rel="stylesheet" href="css/style.css?v=202612041131">
 <script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.koaReady)document.documentElement.classList.add('reveal-all');},3000);</script>
 </head>
 <body data-depth="1.2,30">
@@ -107,10 +107,13 @@
           <span class="tag">1人で制作</span>
           <span class="tag">約1年半 ・ 現在も制作中</span>
           <span class="tag">DirectX12</span>
+          <span class="tag">AngelScript</span>
           <span class="tag is-soft">DirectXTex</span>
-          <span class="tag is-soft">ImGui, ImGuizmo</span>
-          <span class="tag is-soft">Assimp</span>
-          <span class="tag is-soft">nlohmann json</span>
+          <span class="tag is-soft">Dear ImGui, ImGuizmo, imnodes, ImPlot</span>
+          <span class="tag is-soft">Assimp, meshoptimizer</span>
+          <span class="tag is-soft">nlohmann json, zstd</span>
+          <span class="tag is-soft">SDL3</span>
+          <span class="tag is-soft">Tracy</span>
         </div>
         <a class="btn" href="works/koaengine.html" data-edit="t17">作品ページで詳しく見る<span aria-hidden="true">→</span></a>
       </div>
@@ -144,11 +147,14 @@
     <h3 class="tech-head" data-edit="t20">主な技術</h3>
     <ul class="tech">
         <li><a href="works/koaengine.html#rendering" data-edit="t21"><span class="tech-no">01</span><span><b>基本レンダリング</b><small>PBR・Deferred + Forward のハイブリッド</small></span></a></li>
-        <li><a href="works/koaengine.html#waves" data-edit="t22"><span class="tech-no">02</span><span><b>Gerstner Wave × FFT Ocean</b><small>近景と大規模海面のハイブリッド水面</small></span></a></li>
+        <li><a href="works/koaengine.html#waves" data-edit="t22"><span class="tech-no">02</span><span><b>Gerstner Wave × FFT Ocean</b><small>海は FFT、池やプールは Gerstner</small></span></a></li>
         <li><a href="works/koaengine.html#water-color" data-edit="t23"><span class="tech-no">03</span><span><b>物理ベース水面</b><small>水の色を吸収・散乱の係数から計算</small></span></a></li>
         <li><a href="works/koaengine.html#optics" data-edit="t24"><span class="tech-no">04</span><span><b>反射・屈折・コースティクス</b><small>水面を光学境界面として扱う</small></span></a></li>
         <li><a href="works/koaengine.html#sky" data-edit="t25"><span class="tech-no">05</span><span><b>Sky Atmosphere</b><small>空の色を大気の物理から計算</small></span></a></li>
         <li><a href="works/koaengine.html#cloud" data-edit="t26"><span class="tech-no">06</span><span><b>Volumetric Cloud</b><small>雲の密度を積分して描く</small></span></a></li>
+        <li><a href="works/koaengine.html#ocean-motion" data-edit="t39"><span class="tech-no">07</span><span><b>寄せる波・泡・波紋・潮</b><small>岸で砕ける波と、動く海</small></span></a></li>
+        <li><a href="works/koaengine.html#raytracing" data-edit="t40"><span class="tech-no">08</span><span><b>レイトレーシングとフォグ</b><small>影・AO・霧の光の筋</small></span></a></li>
+        <li><a href="works/koaengine.html#toolset" data-edit="t41"><span class="tech-no">09</span><span><b>エディタとスクリプト</b><small>AngelScript でゲームを作れる</small></span></a></li>
     </ul>
   </article>
 </section>
@@ -174,7 +180,7 @@
           <span class="wcard-body">
             <span class="wcard-meta">就活作品 ・ 1人 ・ 約1年半</span>
             <span class="wcard-title">CoreEngine（自作エンジン）</span>
-            <span class="wcard-text">沖縄の海を自作ゲームエンジンで。PBR・FFT 海面・物理ベースの水の色・DXR の屈折・大気散乱・ボリュメトリック雲</span>
+            <span class="wcard-text">沖縄の海を自作ゲームエンジンで。FFT 海面と岸で砕ける波・物理ベースの水の色・DXR のレイトレーシング・大気散乱・雲と霧。エディタと AngelScript でゲームも作れる</span>
           </span>
           <span class="wcard-seen">見た</span>
         </a>
@@ -339,6 +345,6 @@
   <p class="viewer-caption"></p>
 </dialog>
 
-<script type="module" src="js/main.js?v=202611292228"></script>
+<script type="module" src="js/main.js?v=202612041131"></script>
 </body>
 </html>

@@ -5,7 +5,7 @@
       "kind": "main",
       "title": "CoreEngine（自作エンジン）",
       "meta": "就活作品 ・ 1人 ・ 約1年半",
-      "summary": "沖縄の海を自作ゲームエンジンで。PBR・FFT 海面・物理ベースの水の色・DXR の屈折・大気散乱・ボリュメトリック雲",
+      "summary": "沖縄の海を自作ゲームエンジンで。FFT 海面と岸で砕ける波・物理ベースの水の色・DXR のレイトレーシング・大気散乱・雲と霧。エディタと AngelScript でゲームも作れる",
       "thumb": {
         "src": "assets/img/engine/recreated-1.webp",
         "w": 1600,
