@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>ページが見つかりません｜棚原 誇亜 ポートフォリオ</title>
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&family=Outfit:wght@300;600&display=swap">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    padding: 24px 16px;
+    font-family: 'M PLUS Rounded 1c', system-ui, sans-serif;
+    color: #0b2f3f;
+    background:
+      radial-gradient(120% 80% at 70% 10%, rgba(255, 255, 255, 0.35), transparent 60%),
+      linear-gradient(180deg, #23c3c3 0%, #138fb0 40%, #0b5a8a 75%, #062b4f 100%);
+    background-attachment: fixed;
+  }
+  .card {
+    width: min(520px, 100%);
+    padding: 36px 32px 32px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 18px 50px rgba(3, 40, 64, 0.35);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .code {
+    margin: 0;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 300;
+    font-size: 64px;
+    line-height: 1;
+    letter-spacing: 0.06em;
+    color: #0e7f8f;
+  }
+  h1 { margin: 14px 0 10px; font-size: 22px; font-weight: 800; }
+  p { margin: 0 0 8px; font-size: 15px; line-height: 1.8; }
+  .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+  .links a {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 15px;
+    text-decoration: none;
+    color: #fff;
+    background: #0e7f8f;
+    box-shadow: 0 4px 0 #075763;
+    transition: transform 0.08s, box-shadow 0.08s;
+  }
+  .links a.sub { color: #0e7f8f; background: #fff; box-shadow: 0 4px 0 #9fd3d8; }
+  .links a:active { transform: translateY(3px); box-shadow: 0 1px 0 #075763; }
+  .path { font-family: 'Outfit', monospace; font-size: 13px; color: #4a6b78; word-break: break-all; }
+</style>
+</head>
+<body>
+<main class="card">
+  <p class="code">404</p>
+  <h1>このページは見つかりませんでした</h1>
+  <p>作品の公開をやめたか、ページの名前が変わった可能性があります。</p>
+  <p class="path" data-path></p>
+  <div class="links">
+    <a href="/#works">作品一覧へ</a>
+    <a class="sub" href="/">トップページへ</a>
+  </div>
+</main>
+<script>
+  document.querySelector('[data-path]').textContent = location.pathname;
+</script>
+</body>
+</html>
